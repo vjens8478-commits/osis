@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-Voting OSIS MA YAMISA</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --gold: #d4af37;
+            --royal-blue: #1a2a6c;
+            --deep-blue: #1e3c72;
+            --light-bg: #f4f7f9;
+            --white: #ffffff;
+            --text-dark: #2c3e50;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body { 
+            font-family: 'Poppins', sans-serif; 
+            background: var(--light-bg); 
+            color: var(--text-dark); 
+            line-height: 1.6;
+        }
+
+        header { 
+            background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+            color: white; 
+            padding: 5rem 1.5rem; 
+            text-align: center;
+        }
+
+        header h1 { 
+            font-size: clamp(1.8rem, 6vw, 2.8rem); 
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            background: linear-gradient(to right, #fff, var(--gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        header p { font-size: 1rem; opacity: 0.9; margin-top: 10px; }
+
+        .container { 
+            max-width: 1100px; 
+            margin: -40px auto 40px; 
+            padding: 0 20px; 
+        }
+
+        h2.section-title { 
+            text-align: center; 
+            color: var(--royal-blue); 
+            font-weight: 700;
+            margin: 40px 0;
+            font-size: 1.6rem;
+        }
+
+        h2.section-title::after {
+            content: '';
+            display: block;
+            width: 50px;
+            height: 4px;
+            background: var(--gold);
+            margin: 10px auto;
+            border-radius: 2px;
+        }
+
+        /* GRID SYSTEM: Desktop 2 Kolom, Mobile 1 Kolom */
+        .candidates-grid { 
+            display: grid; 
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px; 
+        }
+
+        .card { 
+            background: var(--white); 
+            border-radius: 20px; 
+            overflow: hidden; 
+            box-shadow: 0 15px 35px rgba(0,0,0,0.07); 
+            display: flex;
+            flex-direction: column;
+            border: 1px solid rgba(0,0,0,0.03);
+        }
+
+        .card:nth-child(3) {
+            grid-column: 1 / span 2;
+            justify-self: center;
+            width: 100%;
+            max-width: calc(50% - 15px);
+        }
+
+        .card-img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; display: block; }
+
+        .card-content { padding: 25px; flex-grow: 1; }
+        
+        .no-urut { 
+            background: linear-gradient(45deg, var(--royal-blue), var(--deep-blue));
+            color: var(--gold); 
+            padding: 6px 20px; 
+            border-radius: 50px; 
+            font-weight: 600; 
+            display: inline-block; 
+            margin-bottom: 15px;
+            font-size: 0.85rem;
+            border: 1px solid var(--gold);
+        }
+
+        .card h3 { color: var(--royal-blue); font-size: 1.4rem; margin-bottom: 15px; }
+        
+        .card ul { list-style: none; padding: 0; }
+        .card ul li {
+            position: relative;
+            padding-left: 20px;
+            margin-bottom: 8px;
+            font-size: 0.85rem;
+            color: #555;
+        }
+        .card ul li::before {
+            content: '•';
+            color: var(--gold);
+            position: absolute;
+            left: 0;
+        }
+
+        /* --- Tutorial Section (Tatacara) --- */
+        .tutorial-section { 
+            background: var(--white); 
+            padding: 40px 25px; 
+            border-radius: 25px; 
+            margin-top: 60px; 
+            box-shadow: 0 20px 60px rgba(0,0,0,0.04);
+        }
+
+        .step-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 15px;
+        }
+
+        .step { 
+            display: flex; 
+            align-items: flex-start; 
+            padding: 15px; 
+            background: #fafbfc;
+            border-radius: 15px;
+            border: 1px solid #eee;
+        }
+
+        .step-number { 
+            background: var(--royal-blue); 
+            color: var(--gold); 
+            min-width: 32px; 
+            height: 32px; 
+            border-radius: 8px; 
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            margin-right: 15px; 
+            font-weight: 700;
+            font-size: 0.9rem;
+            flex-shrink: 0;
+        }
+
+        .step p { font-size: 0.85rem; color: #444; margin: 0; line-height: 1.4; }
+
+        .footer { text-align: center; padding: 60px 20px; opacity: 0.7; font-size: 0.8rem; }
+
+        /* RESPONSIVE PORTRAIT (MOBILE) */
+        @media (max-width: 768px) {
+            .candidates-grid { grid-template-columns: 1fr; }
+            .card:nth-child(3) { grid-column: auto; max-width: 100%; }
+            .container { margin-top: -20px; }
+            header { padding: 4rem 1rem; }
+            .tutorial-section { padding: 30px 15px; }
+            .step-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>E-Voting OSIS</h1>
+    <p>Aspirasi Masa Depan • MA YAMISA • Periode 2026/2027</p>
+</header>
+
+<div class="container">
+    
+    <h2 class="section-title">Kandidat Calon Ketua & Wakil OSIS</h2>
+    
+    <div class="candidates-grid">
+        <div class="card">
+            <img src="https://i.ibb.co/tpPQ21f5/image.jpg" class="card-img" alt="Kandidat 01">
+            <div class="card-content">
+                <span class="no-urut">No. Urut 01</span>
+                <h3>Pasangan Calon 01</h3>
+                <p><strong>Visi:</strong></p>
+                <p style="font-size: 0.9rem; color: #444; margin-bottom: 15px;">"Menjadikan OSIS sebagai wadah yang aktif, kreatif, dan bertanggung jawab untuk menyalurkan aspirasi siswa serta menciptakan lingkungan sekolah yang nyaman dan berprestasi."</p>
+                <p><strong>Misi:</strong></p>
+                <ul>
+                    <li>Menjaga kebersihan lingkungan sekolah dan kelas.</li>
+                    <li>Meningkatkan kreativitas, bakat, dan kepercayaan diri siswa.</li>
+                    <li>Menampung dan menyampaikan aspirasi siswa.</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://i.ibb.co/C3JQmXdq/image.jpg" class="card-img" alt="Kandidat 02">
+            <div class="card-content">
+                <span class="no-urut">No. Urut 02</span>
+                <h3>Pasangan Calon 02</h3>
+                <p><strong>Visi:</strong></p>
+                <p style="font-size: 0.9rem; color: #444; margin-bottom: 15px;">"Mewujudkan OSIS sebagai wadah pengembangan individu yang kritis, inspiratif, kreatif dan aktif yang mampu menampung aspirasi siswa serta mengembangkan sekolah yang lebih berprestasi, berkarakter dan berdampak positif."</p>
+                <p><strong>Misi:</strong></p>
+                <ul>
+                    <li>Meningkatkan peran OSIS Sebagai penggerak utama dalam menciptakan lingkungan sekolah yang aktif, komunikatif, dan berbudaya positif.</li>
+                    <li>Mengembangkan Kegiatan Yang Mendukung Minat dan Bakat Siswa Di berbagai Bidang.</li>
+                    <li>Menjadikan Setiap Kegiatan OSIS Lebih Terencana, Berdampak Positif dan bermanfaat bagi seluruh warga sekolah.</li>
+                    <li>Menjadikan OSIS sebagai Tempat menyalurkan aspirasi siswa.</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://i.ibb.co/k2nSjHgt/image.jpg" class="card-img" alt="Kandidat 03">
+            <div class="card-content">
+                <span class="no-urut">No. Urut 03</span>
+                <h3>Pasangan Calon 03</h3>
+                <p><strong>Visi:</strong></p>
+                <p style="font-size: 0.9rem; color: #444; margin-bottom: 15px;">"Mewujudkan OSIS yang inovatif dan kreatif, Menumbuhkan semangat kepemimpinan dan Membangun generasi siswa yang bertanggung jawab, Menciptakan lingkungan sekolah yang harmonis dan berprestasi."</p>
+                <p><strong>Misi:</strong></p>
+                <ul>
+                    <li>Meningkatkan kerjasama antar anggota osis.</li>
+                    <li>Mengadakan kegiatan yang inovatif dan mendukung kreativitas siswa di berbagai bidang seperti seni, olahraga, dan teknologi.</li>
+                    <li>Membuat sistem penghargaan bagi siswa yang aktif dan berprestasi dalam kegiatan sekolah untuk memotivasi siswa lain.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div class="tutorial-section">
+        <h2 class="section-title">Tata Cara Pemilihan</h2>
+        <div class="step-grid">
+            <div class="step"><div class="step-number">1</div><p>Setiap siswa belajar di kelas masing-masing.</p></div>
+            <div class="step"><div class="step-number">2</div><p>Pengurus OSIS memanggil 5 orang siswa per kelasnya.</p></div>
+            <div class="step"><div class="step-number">3</div><p>Siswa boleh memasuki tempat pemilihan yang sudah disediakan.</p></div>
+            <div class="step"><div class="step-number">4</div><p>Siswa mengisi absensi lalu mengambil kertas suara.</p></div>
+            <div class="step"><div class="step-number">5</div><p>Siswa dapat menunggu di tempat yang sudah disediakan.</p></div>
+            <div class="step"><div class="step-number">6</div><p>Siswa dipanggil 2 orang oleh pengurus OSIS untuk memilih ke bilik suara yang sudah disediakan.</p></div>
+            <div class="step"><div class="step-number">7</div><p>Siswa memasukkan kertas suara ke dalam kotak suara yang sudah disediakan.</p></div>
+            <div class="step"><div class="step-number">8</div><p>Siswa mencelupkan jari ke tinta yang sudah disediakan.</p></div>
+            <div class="step"><div class="step-number">9</div><p>Siswa dapat kembali ke dalam kelas dan belajar seperti biasa.</p></div>
+        </div>
+    </div>
+
+</div>
+
+<div class="footer">
+    &copy; 2026 OSIS MA YAMISA DIGITAL TEAM
+</div>
+
+</body>
+</html>
